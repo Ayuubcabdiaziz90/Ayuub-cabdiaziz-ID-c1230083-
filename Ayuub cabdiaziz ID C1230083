@@ -1,0 +1,105 @@
+import java.util.Arrays;
+import java.util.EmptyStackException;
+
+public class Stack_Main {
+    public static void main(String[] args) {
+        // Create a stack of integers
+        CustomStack<Integer> myStack = new CustomStack<>();
+
+        // Push some elements
+        myStack.addItem(100);
+        myStack.addItem(200);
+        myStack.addItem(300);
+
+        // Display the stack
+        myStack.showStack();
+
+        // Peek at the top element
+        System.out.println("Top element (peek): " + myStack.readTop());
+
+        // Pop an element
+        System.out.println("Removed element: " + myStack.removeItem());
+
+        // Display again after popping
+        myStack.showStack();
+
+        // Push another element
+        myStack.addItem(40);
+        myStack.addItem(50);
+
+        // Display final stack
+        myStack.showStack();
+
+        // Show size
+        System.out.println("Current stack size: " + myStack.getSize());
+
+        // Check if empty
+        System.out.println("Is the stack empty? " + myStack.isStackEmpty());
+    }
+}
+
+class CustomStack<T> {
+    private static final int INITIAL_CAPACITY = 3;
+    private int topPosition;
+    private T[] stackArray;
+
+    // Default constructor
+    CustomStack() {
+        this(INITIAL_CAPACITY);
+    }
+
+    // Constructor with size
+    CustomStack(int initialSize) {
+        topPosition = 0;
+        stackArray = (T[]) (new Object[initialSize]);
+    }
+
+    // Get current size
+    public int getSize() {
+        return topPosition;
+    }
+
+    // Add item (push)
+    public void addItem(T item) {
+        if (getSize() == stackArray.length)
+            increaseCapacity();
+        stackArray[topPosition] = item;
+        topPosition++;
+    }
+
+    // Remove item (pop)
+    public T removeItem() {
+        if (isStackEmpty())
+            throw new EmptyStackException();
+        T removedItem = stackArray[--topPosition];
+        stackArray[topPosition] = null;
+        return removedItem;
+    }
+
+    // Read top element (peek)
+    public T readTop() {
+        if (isStackEmpty())
+            throw new EmptyStackException();
+        return stackArray[topPosition - 1];
+    }
+
+    // Check if stack is empty
+    public boolean isStackEmpty() {
+        return topPosition == 0;
+    }
+
+    // Increase stack capacity
+    private void increaseCapacity() {
+        stackArray = Arrays.copyOf(stackArray, stackArray.length * 2);
+    }
+
+    // Display all elements
+    public void showStack() {
+        if (isStackEmpty())
+            throw new EmptyStackException();
+        System.out.println("Stack elements are:");
+        for (int i = 0; i < topPosition; i++)
+            System.out.print(stackArray[i] + " ");
+        System.out.println();
+    }
+}
